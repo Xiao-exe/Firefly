@@ -42,7 +42,7 @@ const pages = resolvePageToggles({
 
 export const siteConfig: SiteConfig = {
 	// 站点标题
-	title: "RequiemXZ的博客",
+	title: "REQUIEM-CHANNEL",
 
 	// 站点副标题
 	subtitle: "记录技术与生活",
