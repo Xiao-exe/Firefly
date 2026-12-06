@@ -1,0 +1,6 @@
+{
+	"buildCommand": "pnpm build",
+	"installCommand": "pnpm install",
+	"outputDirectory": "./dist",
+	"nodeVersion": "24.18.0"
+}
