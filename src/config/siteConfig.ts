@@ -48,7 +48,7 @@ export const siteConfig: SiteConfig = {
 	subtitle: "记录技术与生活",
 
 	// 站点 URL
-	site_url: "https://firefly.cuteleaf.cn",
+	site_url: "https://requiemxzblog.cc/",
 
 	// 站点描述
 	description: "RequiemXZ 的个人博客，记录技术与生活。",
