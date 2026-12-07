@@ -50,3 +50,6 @@ package/
 .claude
 .mimocode
 .workbuddy
+
+# sync tool temp files
+*.baiduyun.*
