@@ -96,6 +96,14 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		],
 	});
 
+	// 站点状态监控
+	links.push({
+		name: "状态",
+		url: "https://stats.uptimerobot.com/2dKuGIUyJ6",
+		external: true,
+		icon: "material-symbols:monitoring",
+	});
+
 	// 自定义导航栏链接
 	links.push({
 		name: "链接",

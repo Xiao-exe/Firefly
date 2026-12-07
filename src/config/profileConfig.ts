@@ -51,11 +51,5 @@ export const profileConfig: ProfileConfig = {
 			url: "/atom/",
 			showName: false,
 		},
-		{
-			name: "Status",
-			icon: "material-symbols:monitoring",
-			url: "https://stats.uptimerobot.com/2dKuGIUyJ6",
-			showName: false,
-		},
 	],
 };
