@@ -1,4 +1,4 @@
-$ErrorActionPreference = "Stop"
+$ErrorActionPreference = "Continue"
 
 $repo = "D:\Blog\Firefly"
 $git = "C:\Program Files\Git\cmd\git.exe"
@@ -13,28 +13,36 @@ function Write-Log([string]$Message) {
 
 Set-Location -LiteralPath $repo
 
-try {
-    Write-Log "start"
+Write-Log "start"
 
-    $changes = & $git status --porcelain
-    if (-not $changes) {
-        Write-Log "no changes, skip"
-        exit 0
-    }
-
-    & $git add -A
-    $message = "chore: auto sync " + (Get-Date -Format "yyyy-MM-dd HH:mm")
-    & $git commit -m $message | Out-Null
-
-    $output = & $git push origin master 2>&1
-    foreach ($line in $output) {
-        Write-Log ([string]$line)
-    }
-
-    Write-Log "done"
-    exit 0
-}
-catch {
-    Write-Log ("failed: " + $_.Exception.Message)
+$changes = & $git status --porcelain 2>$null
+if ($LASTEXITCODE -ne 0) {
+    Write-Log "git status failed"
     exit 1
 }
+if (-not $changes) {
+    Write-Log "no changes, skip"
+    exit 0
+}
+
+& $git add -A 2>&1 | ForEach-Object { Write-Log ([string]$_) }
+if ($LASTEXITCODE -ne 0) {
+    Write-Log "git add failed"
+    exit 1
+}
+
+$message = "chore: auto sync " + (Get-Date -Format "yyyy-MM-dd HH:mm")
+& $git commit -m $message 2>&1 | ForEach-Object { Write-Log ([string]$_) }
+if ($LASTEXITCODE -ne 0) {
+    Write-Log "git commit failed"
+    exit 1
+}
+
+& $git push origin master 2>&1 | ForEach-Object { Write-Log ([string]$_) }
+if ($LASTEXITCODE -ne 0) {
+    Write-Log "git push failed"
+    exit 1
+}
+
+Write-Log "done"
+exit 0
