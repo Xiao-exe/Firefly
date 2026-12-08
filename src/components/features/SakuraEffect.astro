@@ -6,6 +6,7 @@
 
 <script>
 	import { sakuraConfig } from "@/config";
+	import { isArticleDetailPage } from "@/utils/url-utils";
 	import type { SakuraConfig } from "@/types/effectsConfig";
 	import type {
 		SakuraManagerLike,
@@ -547,10 +548,31 @@
 		const storedEnabled = localStorage.getItem("sakuraEnabled");
 		const isEnabled =
 			storedEnabled !== null ? storedEnabled === "true" : sakuraConfig.enable;
+		// 文章详情页不展示樱花特效(可通过 disableOnPostPage 关闭该限制)
+		const isSuppressedByPage = () =>
+			sakuraConfig.disableOnPostPage === true &&
+			isArticleDetailPage(window.location.pathname);
 		const cfg: SakuraConfig = Object.assign({}, sakuraConfig, {
-			enable: isEnabled,
+			enable: isEnabled && !isSuppressedByPage(),
 		});
 		initSakura(cfg);
+
+		// Swup 切页后按当前页面重新判断是否需要樱花
+		const syncSakuraForPage = () => {
+			const mgr = window.sakuraManager;
+			if (!mgr) return;
+			const stored = localStorage.getItem("sakuraEnabled");
+			const userEnabled =
+				stored !== null ? stored === "true" : sakuraConfig.enable;
+			const shouldRun = userEnabled && !isSuppressedByPage();
+			mgr.config.enable = shouldRun;
+			if (shouldRun && !mgr.getIsRunning()) {
+				void mgr.init();
+			} else if (!shouldRun && mgr.getIsRunning()) {
+				mgr.stop();
+			}
+		};
+		document.addEventListener("swup:contentReplaced", syncSakuraForPage);
 
 		// 监听设置面板的樱花特效切换事件(放在守卫内,避免重复注册)
 		window.addEventListener("sakuraToggle", (e: Event) => {
@@ -558,7 +580,7 @@
 			if (!detail) return;
 			const mgr = window.sakuraManager;
 			if (!mgr) return;
-			if (detail.enabled && !mgr.getIsRunning()) {
+			if (detail.enabled && !isSuppressedByPage() && !mgr.getIsRunning()) {
 				mgr.config.enable = true;
 				void mgr.init();
 			} else if (!detail.enabled && mgr.getIsRunning()) {
