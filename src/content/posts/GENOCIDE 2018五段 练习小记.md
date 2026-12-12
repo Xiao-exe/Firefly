@@ -2,8 +2,8 @@
 title: GENOCIDE 2018五段 练习小记
 published: 2026-12-12T21:38:08+08:00
 description: ''
-tags: []
-category: ''
+tags: ["音游"]
+category: "BMS"
 draft: false
 ---
 
