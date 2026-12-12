@@ -27,7 +27,7 @@ draft: false
 
 ​	很喜欢中间段的楼梯和4K多押！很好玩。
 
-## Last Feud ~the period~
+## Last Feud ~ the period ~
 
 ​	没怎么活到这里过，有一次差点过段，但被尾杀神秘双押海打崩了。又是经典的最后十秒死亡。
 
